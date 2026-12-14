@@ -1,0 +1,315 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../data/site';
+import { sponsors } from '../data/sponsors';
+import { participants } from '../data/participants';
+import { url } from '../url';
+
+const highlights = [
+  { title: 'Lab overview talks', text: 'Short overviews of the work going on in music and audio labs across the region.' },
+  { title: 'Keynote', text: 'An invited talk by a researcher in the field.' },
+  { title: 'Poster session', text: 'Present finished work or work in progress and get early feedback.', href: 'abstracts/' },
+  { title: 'Breakout discussions', text: 'Small-group discussions on topics proposed by attendees.' },
+  { title: 'NEMIJam', text: 'Our evening jam session. Bring an instrument, or just come and listen.' },
+  { title: 'HAMR', text: 'A hackathon for audio and music research, held alongside the workshop.', href: 'hamr/' },
+];
+
+// Photos from NEMISIG 2017, the last time the workshop was held at Rochester (public/media/2017).
+const photos = [
+  { file: 'posters', alt: 'Attendees talking in front of posters during the poster session' },
+  { file: 'talk', alt: 'A speaker presenting slides during a talk' },
+  { file: 'discussion', alt: 'Attendees seated in a circle for a breakout discussion' },
+  { file: 'audience', alt: 'The audience listening to a talk' },
+  { file: 'poster-chat', alt: 'Two attendees chatting beside a poster' },
+  { file: 'nemijam', alt: 'Musicians playing guitar, keyboard, and drums at NEMIJam' },
+];
+
+const { keynote } = site;
+---
+
+<Base>
+  <section class="hero">
+    <video class="hero-video" autoplay muted loop playsinline preload="auto" poster={url('media/campus-poster.jpg')} aria-hidden="true">
+      <source src={url('media/campus-av1.mp4')} type='video/mp4; codecs="av01.0.09M.10"' />
+      <source src={url('media/campus-hevc.mp4')} type='video/mp4; codecs="hvc1.1.6.L123.B0"' />
+      <source src={url('media/campus.mp4')} type="video/mp4" />
+    </video>
+    <div class="hero-shade"></div>
+    <div class="container hero-content">
+      <p class="hero-kicker">North East Music Information Special Interest Group</p>
+      <h1>NEMISIG 2027</h1>
+      <p class="hero-meta">{site.date}<span aria-hidden="true"> · </span><br class="mobile-break" />{site.host}, {site.city}</p>
+      <div class="hero-actions">
+        {site.registrationUrl ? (
+          <a class="btn btn-primary" href={site.registrationUrl} target="_blank" rel="noopener">Register for free</a>
+        ) : (
+          <a class="btn btn-primary" title="Registration opens soon">Register for free</a>
+        )}
+        <a class="btn btn-light" href={url('schedule/')}>View schedule</a>
+      </div>
+    </div>
+    <button class="video-toggle" type="button" aria-label="Pause background video">Pause</button>
+  </section>
+
+  <section class="container intro">
+    <div>
+      <h2>Welcome to NEMISIG 2027</h2>
+      <p>
+        NEMISIG is an annual informal workshop for music information retrieval researchers from the Northeastern
+        United States and Eastern Canada. The <a href={site.hostLab.url}>{site.hostLab.name}</a> will host
+        NEMISIG 2027 at the {site.host} on {site.date}. The day will include a keynote talk, lab overview talks, a
+        poster session, breakout discussions, and our evening jam session, NEMIJam.
+      </p>
+      <p>
+        The workshop is free and open to researchers at all career stages but please register in advance, so we can plan the
+        program and meals. We welcome poster abstracts and invite you to see the
+        <a href={url('abstracts/')}>Call for Abstracts</a> for submission details. The weekend continues with the
+        <a href={url('hamr/')}>HAMR</a> hackathon on February 6–7 and the University's
+        <a href={site.winterfest.url}>{site.winterfest.name}</a>.
+      </p>
+    </div>
+
+    <aside class="card glance" aria-label="At a glance">
+      <dl>
+        <dt>Date</dt>
+        <dd>{site.date}</dd>
+        <dt>Venue</dt>
+        <dd>{site.host}, River Campus<br />{site.venue || <span class="tba">Building to be announced</span>}</dd>
+        <dt>HAMR</dt>
+        <dd>{site.hamr.dates || <span class="tba">Dates to be announced</span>}<br /><a href={url('hamr/')}>About the hackathon</a></dd>
+        <dt>{site.winterfest.name}</dt>
+        <dd>{site.winterfest.dates}<br /><a href={site.winterfest.url}>Winterfest events</a></dd>
+      </dl>
+    </aside>
+  </section>
+
+  <section class="band">
+    <div class="container">
+      <h2>Keynote speaker</h2>
+      <div class="card keynote">
+        {keynote.photo ? (
+          <img class="avatar" src={url(keynote.photo)} alt={keynote.name} width="120" height="120" />
+        ) : (
+          <div class="avatar avatar-empty" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="48" height="48"><circle cx="12" cy="8" r="4" fill="currentColor" /><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8" fill="currentColor" /></svg>
+          </div>
+        )}
+        <div>
+          <h3>{keynote.name ? (keynote.url ? <a href={keynote.url}>{keynote.name}</a> : keynote.name) : 'To be announced'}</h3>
+          <p>{keynote.affiliation || <span class="tba">Affiliation to be announced</span>}</p>
+          <p class="talk">{keynote.title ? `“${keynote.title}”` : <span class="tba">Talk title and abstract coming soon</span>}</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="container section">
+    <span class="eyebrow">The program</span>
+    <h2>What to expect</h2>
+    <div class="grid highlights">
+      {highlights.map((h) => (
+        <div class="card">
+          <h3>{h.href ? <a href={url(h.href)}>{h.title}</a> : h.title}</h3>
+          <p>{h.text}</p>
+        </div>
+      ))}
+    </div>
+    <p class="more"><a class="btn btn-secondary" href={url('schedule/')}>See the full schedule</a></p>
+  </section>
+
+  <section class="band">
+    <div class="container">
+      <span class="eyebrow">NEMISIG 2017</span>
+      <h2>Past photos</h2>
+      <p class="section-intro">
+        A few moments from <a href="https://nemisig.wixsite.com/2017">NEMISIG 2017</a>, the last time the workshop
+        came to the {site.host}.
+      </p>
+      <ul class="plain photos">
+        {photos.map((p) => (
+          <li><img src={url(`media/2017/${p.file}.jpg`)} alt={p.alt} width="1200" height="800" loading="lazy" /></li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="container section">
+    <span class="eyebrow">Who's coming</span>
+    <h2>Participants</h2>
+    <p class="section-intro">NEMISIG brings together universities, research labs, and companies from across the Northeast.</p>
+    {participants.length > 0 ? (
+      <ul class="plain tiles">
+        {participants.map((p) => (
+          <li class="tile">{p.url ? <a href={p.url}>{p.name}</a> : p.name}</li>
+        ))}
+      </ul>
+    ) : (
+      <>
+        <ul class="plain tiles" aria-hidden="true">
+          {Array.from({ length: 10 }, () => <li class="tile placeholder">Institution</li>)}
+        </ul>
+        <p class="tba">The list of participating institutions will be posted as registrations come in.</p>
+      </>
+    )}
+  </section>
+
+  <section class="band">
+    <div class="container">
+      <span class="eyebrow">Support</span>
+      <h2>Sponsors</h2>
+      <p class="section-intro">
+        NEMISIG 2027 is hosted by the <a href={site.hostLab.url}>{site.hostLab.name}</a> at the {site.host}.
+        We are grateful to our sponsors for helping keep the workshop free for everyone.
+      </p>
+      {sponsors.length > 0 ? (
+        <ul class="plain sponsors">
+          {sponsors.map((s) => (
+            <li><a href={s.url}><img src={url(s.logo)} alt={s.name} /></a></li>
+          ))}
+        </ul>
+      ) : (
+        <>
+          <ul class="plain sponsors" aria-hidden="true">
+            {Array.from({ length: 4 }, () => <li class="logo-slot placeholder">Sponsor logo</li>)}
+          </ul>
+          <p class="tba">Sponsors will be announced soon. If your organization would like to support NEMISIG 2027, please <a href={url('contact/')}>get in touch</a>.</p>
+        </>
+      )}
+    </div>
+  </section>
+</Base>
+
+<script>
+  const video = document.querySelector<HTMLVideoElement>('.hero-video');
+  const button = document.querySelector<HTMLButtonElement>('.video-toggle');
+
+  const setPaused = (paused: boolean) => {
+    if (!video || !button) return;
+    if (paused) video.pause();
+    else video.play();
+    button.textContent = paused ? 'Play' : 'Pause';
+    button.setAttribute('aria-label', `${paused ? 'Play' : 'Pause'} background video`);
+  };
+
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) setPaused(true);
+  button?.addEventListener('click', () => setPaused(!video?.paused));
+</script>
+
+<style>
+  .hero {
+    position: relative;
+    min-height: min(70vh, 600px);
+    display: flex;
+    align-items: flex-end;
+    color: #fff;
+    overflow: hidden;
+    background: #0b1440;
+  }
+  .hero-video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .hero-shade {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(5, 12, 45, 0.2) 0%, rgba(5, 12, 45, 0.5) 55%, rgba(5, 12, 45, 0.85) 100%);
+  }
+  .hero-content { position: relative; width: 100%; padding-top: 6rem; padding-bottom: 4rem; }
+  .hero-kicker {
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--yellow);
+    margin: 0 0 0.75rem;
+  }
+  .hero h1 { font-size: clamp(2.6rem, 7vw, 4.5rem); margin: 0; letter-spacing: -0.02em; }
+  .hero-meta { font-size: clamp(1.1rem, 2.2vw, 1.4rem); margin: 0.5rem 0 1.75rem; opacity: 0.95; }
+  .mobile-break { display: none; }
+  .hero-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+  .btn-light { border-color: #fff; color: #fff; }
+  .btn-light:hover { background: #fff; color: var(--blue); }
+
+  .video-toggle {
+    position: absolute;
+    right: 1rem;
+    bottom: 1rem;
+    background: rgba(0, 0, 0, 0.45);
+    color: #fff;
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    border-radius: 999px;
+    padding: 0.3rem 0.85rem;
+    font: inherit;
+    font-size: 0.8rem;
+    cursor: pointer;
+  }
+
+  .intro {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 320px;
+    gap: 3.5rem;
+    align-items: start;
+    padding-top: 3.5rem;
+    padding-bottom: 3.5rem;
+  }
+  .intro h2 { margin-top: 0; }
+  .glance { border-top: 4px solid var(--blue); }
+  .glance dl { margin: 0; }
+  .glance dt {
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .glance dd { margin: 0.15rem 0 1.1rem; }
+  .glance dd:last-child { margin-bottom: 0; }
+
+  .band { background: var(--bg-soft); padding: 3.5rem 0; }
+  .band h2, .section h2 { margin-top: 0; }
+  .section { padding-top: 3.5rem; padding-bottom: 3.5rem; }
+  .section-intro { max-width: var(--narrow); }
+  .highlights { grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); }
+  .highlights h3 a { color: inherit; }
+  .more { margin: 2rem 0 0; }
+
+  .photos { display: grid; gap: 0.75rem; grid-template-columns: repeat(3, 1fr); margin-top: 1.5rem; }
+  .photos img { width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; border-radius: var(--radius); }
+
+  .keynote { display: flex; gap: 1.5rem; align-items: center; max-width: var(--narrow); }
+  .keynote h3 { margin: 0 0 0.25rem; font-size: 1.25rem; }
+  .talk { font-style: italic; }
+  .avatar { width: 120px; height: 120px; border-radius: 50%; object-fit: cover; flex-shrink: 0; }
+  .avatar-empty { display: grid; place-items: center; background: var(--bg-soft); color: #c3c8d4; border: 1px solid var(--line); }
+
+  .tiles { display: grid; gap: 0.75rem; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); margin: 1.25rem 0 1rem; }
+  .tile {
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 0.9rem 1rem;
+    font-weight: 500;
+    text-align: center;
+  }
+
+  .sponsors { display: flex; flex-wrap: wrap; gap: 1.25rem; align-items: center; margin: 1.25rem 0 1rem; }
+  .sponsors img { height: 56px; width: auto; }
+  .logo-slot { width: 180px; height: 80px; display: grid; place-items: center; border-radius: var(--radius); }
+
+  .placeholder { border: 1.5px dashed #c9cedb; color: #9aa1b2; background: transparent; font-weight: 500; font-size: 0.9rem; }
+
+  @media (max-width: 900px) {
+    .intro { grid-template-columns: 1fr; gap: 2rem; }
+    .photos { grid-template-columns: repeat(2, 1fr); }
+  }
+
+  @media (max-width: 600px) {
+    .hero-meta span { display: none; }
+    .mobile-break { display: inline; }
+    .keynote { flex-direction: column; align-items: flex-start; }
+    .logo-slot { width: calc(50% - 0.625rem); }
+  }
+</style>

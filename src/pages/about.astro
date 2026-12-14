@@ -1,0 +1,68 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../data/site';
+import { url } from '../url';
+
+// Verified December 2026 against each workshop's own website (or its Web Archive copy).
+// No workshop was found for 2009, 2021, 2023, 2025, or 2026.
+const past = [
+  { year: '2024', host: 'Ithaca College', place: 'Ithaca, NY', href: 'https://2024.nemisig.net' },
+  { year: '2022', host: 'New Jersey Institute of Technology', place: 'Newark, NJ', href: 'http://2022.nemisig.net' },
+  { year: '2020', host: 'Smith College', place: 'Northampton, MA', href: 'https://2020.nemisig.net' },
+  { year: '2019', host: 'Brooklyn College', place: 'Brooklyn, NY', href: 'https://2019.nemisig.net' },
+  { year: '2018', host: 'Brown University', place: 'Providence, RI', href: 'https://2018.nemisig.net' },
+  { year: '2017', host: 'University of Rochester', place: 'Rochester, NY', href: 'https://nemisig.wixsite.com/2017' },
+  { year: '2016', host: 'Drexel University', place: 'Philadelphia, PA', href: 'https://www.met-lab.org/nemisig2016/' },
+  { year: '2015', host: 'Ithaca College', place: 'Ithaca, NY', href: 'https://web.archive.org/web/20161110064548/http://jimi.ithaca.edu:80/nemisig/' },
+  { year: '2014', host: 'Columbia University', place: 'New York, NY', href: 'http://labrosa.ee.columbia.edu/nemisig2014/' },
+  { year: '2013', host: 'The Echo Nest', place: 'Somerville, MA' },
+  { year: '2012', host: 'Dartmouth College', place: 'Hanover, NH', href: 'https://web.archive.org/web/20210410195449/http://digitalmusics.dartmouth.edu/~nemisig/' },
+  { year: '2011', host: 'Drexel University', place: 'Philadelphia, PA', href: 'https://web.archive.org/web/20170103042431/http://music.ece.drexel.edu/nemisig2011/' },
+  { year: '2010', host: 'New York University', place: 'New York, NY' },
+  { year: '2008', host: 'Columbia University', place: 'New York, NY', href: 'http://labrosa.ee.columbia.edu/nemisig/' },
+];
+---
+
+<Base title="About">
+  <div class="container narrow page">
+    <span class="eyebrow">About</span>
+    <h1>About NEMISIG</h1>
+    <p class="page-intro">
+      NEMISIG is a yearly one-day meeting for music information retrieval researchers in the Northeastern United
+      States and Eastern Canada. Each workshop is hosted by a different university or company in the region.
+    </p>
+    <p>
+      For many in the <a href="https://ismir.net">ISMIR</a> community, it is a chance to share work in progress a few
+      months before the conference deadline, meet people from nearby labs, and play some music together at the end
+      of the day.
+    </p>
+
+    <h2>How to take part</h2>
+    <p>
+      Everything goes through one <a href={site.registrationUrl || url()}>registration form</a>: attending,
+      presenting a poster (see the <a href={url('abstracts/')}>Call for Abstracts</a>), giving a short overview of
+      your lab, suggesting a breakout topic, and joining NEMIJam or HAMR. If you decide on a poster or NEMIJam
+      later, you can add it through the same form.
+    </p>
+
+    <h2 id="past-workshops">Past workshops</h2>
+    <ul class="plain past">
+      {past.map((p) => (
+        <li>
+          <span class="year">{p.year}</span>
+          <span>
+            {p.href ? <a href={p.href}>{p.host}</a> : p.host}
+            <span class="place">{p.place}</span>
+          </span>
+        </li>
+      ))}
+    </ul>
+  </div>
+</Base>
+
+<style>
+  .past li { display: flex; gap: 1.25rem; padding: 0.6rem 0; border-bottom: 1px solid var(--line); }
+  .year { font-weight: 600; min-width: 3rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .place { color: var(--muted); }
+  .place::before { content: '· '; }
+</style>

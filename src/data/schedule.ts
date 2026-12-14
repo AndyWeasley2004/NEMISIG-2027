@@ -1,0 +1,22 @@
+// Program for the Schedule page. Times are tentative until the program is final.
+// Each item: time, title, and optionally detail (one line) and location.
+
+export const days = [
+  {
+    label: 'Friday, February 5, 2027',
+    items: [
+      { time: '9:00 AM', title: 'Check-in, coffee & breakfast' },
+      { time: '9:30 AM', title: 'Welcome remarks' },
+      { time: '9:45 AM', title: 'Lab overview talks', detail: 'Short overviews from labs across the region' },
+      { time: '10:45 AM', title: 'Coffee break' },
+      { time: '11:00 AM', title: 'Lab overview talks (continued)' },
+      { time: '11:45 AM', title: 'Keynote talk', detail: 'Speaker to be announced' },
+      { time: '12:30 PM', title: 'Lunch' },
+      { time: '1:30 PM', title: 'Poster session' },
+      { time: '2:45 PM', title: 'Breakout discussions', detail: 'Topics proposed by attendees' },
+      { time: '3:45 PM', title: 'Coffee break' },
+      { time: '4:00 PM', title: 'Breakout recap & closing remarks' },
+      { time: 'Evening', title: 'NEMIJam', detail: 'Evening jam session. Time and place to be announced' },
+    ],
+  },
+];

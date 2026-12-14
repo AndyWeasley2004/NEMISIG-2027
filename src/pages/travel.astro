@@ -1,0 +1,74 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../data/site';
+
+const hotels = [
+  { name: 'Hilton Garden Inn Rochester/University & Medical Center', address: '30 Celebration Drive, Rochester, NY 14620', note: 'Closest to campus, in College Town' },
+  { name: 'Staybridge Suites Rochester University', address: '1000 Genesee Street, Rochester, NY 14611', note: 'Near campus, suites with kitchens' },
+  { name: 'Courtyard Rochester Brighton', address: '33 Corporate Woods, Rochester, NY 14623', note: 'Short drive to campus' },
+  { name: 'Hyatt Regency Rochester', address: '125 East Main Street, Rochester, NY 14604', note: 'Downtown, close to restaurants' },
+];
+
+const explore = [
+  { name: 'George Eastman Museum', href: 'https://www.eastman.org' },
+  { name: 'The Strong National Museum of Play', href: 'https://www.museumofplay.org' },
+  { name: 'Rochester Museum & Science Center', href: 'https://rmsc.org' },
+  { name: 'Eastman School of Music concerts', href: 'https://www.esm.rochester.edu/concerts/' },
+];
+---
+
+<Base title="Travel">
+  <div class="container narrow page">
+    <span class="eyebrow">Travel</span>
+    <h1>Travel &amp; accommodation</h1>
+    <p class="page-intro">
+      The workshop takes place on the University of Rochester's River Campus, about a 10-minute drive from
+      downtown Rochester and from the airport.
+    </p>
+    <p class="note">
+      <strong>Winter tip:</strong> Rochester is usually cold and snowy in early February. Please pack warm layers and
+      leave a little extra time for travel.
+    </p>
+
+    <h2>Getting to Rochester</h2>
+    <ul>
+      <li><strong>By air:</strong> Greater Rochester International Airport (ROC) is about 10 minutes from campus by car. Taxis, ride-share, and rental cars are available at the airport.</li>
+      <li><strong>By train:</strong> Amtrak's Rochester station is on the Empire Service, Maple Leaf, and Lake Shore Limited routes.</li>
+      <li><strong>By car:</strong> Rochester is just off the New York State Thruway (I-90). From the Thruway, I-390 brings you close to campus.</li>
+    </ul>
+
+    <h2>Getting to campus</h2>
+    <p>
+      The workshop venue is on the River Campus{site.venue ? <> in <strong>{site.venue}</strong></> : <>; the exact building will be announced soon</>}.
+      The <a href="https://www.rochester.edu/maps/">campus map</a> will help you find your way around.
+    </p>
+    <ul>
+      <li><strong>Parking:</strong> visitor parking is available on campus. Please see <a href="https://www.rochester.edu/parking/">University Parking</a> for current visitor options.</li>
+      <li><strong>Shuttle:</strong> the University operates shuttles between College Town and the River Campus; see <a href="https://www.rochester.edu/parking/">University Parking &amp; Transportation</a> for routes.</li>
+      <li><strong>Public transit:</strong> <a href="https://www.myrts.com">RTS</a> buses serve the campus from downtown Rochester.</li>
+    </ul>
+
+    <h2>Where to stay</h2>
+    <p>These hotels are convenient for the River Campus. We suggest booking early.</p>
+    <div class="grid hotels">
+      {hotels.map((h) => (
+        <div class="card">
+          <h3>{h.name}</h3>
+          <p>{h.address}</p>
+          <p class="hotel-note">{h.note}</p>
+        </div>
+      ))}
+    </div>
+
+    <h2>Exploring Rochester</h2>
+    <p>If you have some extra time, here are a few places worth a visit:</p>
+    <ul>
+      {explore.map((e) => <li><a href={e.href}>{e.name}</a></li>)}
+    </ul>
+  </div>
+</Base>
+
+<style>
+  .hotels h3 { font-size: 1.02rem; }
+  .hotel-note { font-size: 0.92rem; }
+</style>

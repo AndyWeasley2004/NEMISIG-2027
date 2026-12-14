@@ -1,0 +1,95 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../data/site';
+import { url } from '../url';
+
+const steps = [
+  { title: 'Pitch', text: 'Anyone can pitch a project idea at the start and invite others to join.' },
+  { title: 'Team up', text: 'Join a team that interests you. People from different labs and backgrounds are encouraged to work together.' },
+  { title: 'Hack', text: 'Spend the weekend building, testing, and iterating on your idea.' },
+  { title: 'Present', text: 'Each team gives a short presentation of what they tried and what they learned. The best projects receive awards.' },
+];
+---
+
+<Base title="HAMR">
+  <div class="container narrow page">
+    <span class="eyebrow">Hackathon</span>
+    <h1>HAMR 2027</h1>
+    <p class="page-intro">Hacking Audio and Music Research, held alongside NEMISIG 2027.</p>
+    <p>
+      HAMR applies the hackathon model to research. Teams develop new techniques for analyzing, processing, and
+      generating audio and music. The goal is to try out new ideas quickly, not to finish a polished product or
+      paper. HAMR is open to everyone, from students trying their first project to experienced researchers.
+    </p>
+    <p>
+      HAMR has been held alongside NEMISIG several times, most recently at the University of Rochester in 2017 and
+      at Brown University in 2018. We are glad to bring it back for 2027.
+    </p>
+
+    <div class="grid details">
+      <div class="card">
+        <h3>When</h3>
+        <p>{site.hamr.dates || <span class="tba">Dates to be announced</span>}</p>
+      </div>
+      <div class="card">
+        <h3>Where</h3>
+        <p>{site.hamr.location || <span class="tba">Location to be announced</span>}</p>
+      </div>
+    </div>
+
+    <h2>How it works</h2>
+    <ol class="steps">
+      {steps.map((s) => (
+        <li>
+          <h3>{s.title}</h3>
+          <p>{s.text}</p>
+        </li>
+      ))}
+    </ol>
+
+    <h2>What to bring</h2>
+    <p>
+      Bring a laptop, headphones, and any datasets or code you would like to work with. Having a project idea is
+      welcome but not required; many participants join a team after the pitches.
+    </p>
+    <p>
+      Coffee, other drinks, and snacks will be provided throughout the weekend. To join, simply let us know when
+      you register for NEMISIG.
+    </p>
+
+    <h2>Past HAMR events</h2>
+    <ul>
+      <li><a href="https://2018.nemisig.net">2018</a>, Brown University</li>
+      <li><a href="http://rochamr.wikidot.com">2017</a>, University of Rochester (project wiki)</li>
+      <li><a href="https://www.met-lab.org/nemisig2016/">2016</a>, Drexel University</li>
+      <li><a href="http://labrosa.ee.columbia.edu/nemisig2014/">2014</a>, Columbia University</li>
+    </ul>
+    <p>Questions about HAMR? Please <a href={url('contact/')}>contact us</a>.</p>
+  </div>
+</Base>
+
+<style>
+  .details { margin: 2rem 0 0.5rem; }
+  .steps { list-style: none; padding: 0; margin: 0; counter-reset: step; }
+  .steps li {
+    counter-increment: step;
+    position: relative;
+    padding: 0.25rem 0 0.75rem 3.25rem;
+  }
+  .steps li::before {
+    content: counter(step);
+    position: absolute;
+    left: 0;
+    top: 0.2rem;
+    width: 2.2rem;
+    height: 2.2rem;
+    border-radius: 50%;
+    background: var(--blue);
+    color: #fff;
+    font-weight: 700;
+    display: grid;
+    place-items: center;
+  }
+  .steps h3 { margin: 0.25rem 0 0.15rem; }
+  .steps p { margin: 0; color: var(--muted); }
+</style>

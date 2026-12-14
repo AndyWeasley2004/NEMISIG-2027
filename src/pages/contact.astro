@@ -1,0 +1,33 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../data/site';
+---
+
+<Base title="Contact">
+  <div class="container narrow page">
+    <span class="eyebrow">Contact</span>
+    <h1>Contact us</h1>
+    <p class="page-intro">
+      Questions about the workshop, presenting, HAMR, travel, or sponsorship are always welcome.
+    </p>
+
+    <div class="grid">
+      <div class="card">
+        <h3>Email us</h3>
+        <p><a href={`mailto:${site.email}`}>{site.email}</a></p>
+        <p>Messages go to the NEMISIG community mailing list.</p>
+      </div>
+      <div class="card">
+        <h3>Join the mailing list</h3>
+        <p><a href={site.mailingList}>NEMISIG Google Group</a></p>
+        <p>A low-traffic list for workshop announcements and community news.</p>
+      </div>
+    </div>
+
+    <h2>Supporting NEMISIG</h2>
+    <p>
+      NEMISIG is free for everyone thanks to its host institutions and sponsors. If your organization would like to
+      sponsor NEMISIG 2027, please email us.
+    </p>
+  </div>
+</Base>

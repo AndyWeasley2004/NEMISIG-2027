@@ -1,0 +1,85 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../data/site';
+import { days } from '../data/schedule';
+import { url } from '../url';
+---
+
+<Base title="Schedule">
+  <div class="container narrow page">
+    <span class="eyebrow">Schedule</span>
+    <h1>Program</h1>
+    <p class="page-intro">{site.date} · {site.host}</p>
+    <p class="note">
+      This schedule is tentative. Speaker and room details will be added closer to the workshop.
+    </p>
+
+    {days.map((day) => (
+      <section>
+        <h2>{day.label}</h2>
+        <p class="location">Location: {site.venue || <span class="tba">to be announced</span>}</p>
+        <ol class="timeline">
+          {day.items.map((item) => (
+            <li>
+              <span class="time">{item.time}</span>
+              <div>
+                <span class="title">{item.title}</span>
+                {item.detail && <span class="detail">{item.detail}</span>}
+              </div>
+            </li>
+          ))}
+        </ol>
+      </section>
+    ))}
+
+    <section>
+      <h2>The weekend: HAMR and Winterfest</h2>
+      <div class="grid weekend">
+        <div class="card">
+          <h3>HAMR hackathon</h3>
+          <p>{site.hamr.dates}</p>
+          <p>Our hackathon on audio and music research. See the <a href={url('hamr/')}>HAMR page</a> for details.</p>
+        </div>
+        <div class="card">
+          <h3>{site.winterfest.name}</h3>
+          <p>{site.winterfest.dates}</p>
+          <p>
+            The University's annual winter celebration, with a winter carnival, ice carving, and a comedy show.
+            Some events may need tickets. See the <a href={site.winterfest.url}>Winterfest page</a> for the latest program.
+          </p>
+        </div>
+      </div>
+    </section>
+  </div>
+</Base>
+
+<style>
+  .location { color: var(--muted); margin-top: -0.25rem; }
+  .weekend { margin-top: 1rem; }
+  .timeline { list-style: none; margin: 1.25rem 0 0; padding: 0; border-left: 2px solid var(--line); }
+  .timeline li {
+    position: relative;
+    display: grid;
+    grid-template-columns: 6.5rem 1fr;
+    gap: 1rem;
+    padding: 0.85rem 0 0.85rem 1.5rem;
+  }
+  .timeline li::before {
+    content: '';
+    position: absolute;
+    left: -7px;
+    top: 1.25rem;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--bg);
+    border: 2px solid var(--blue);
+  }
+  .time { font-weight: 600; color: var(--blue); font-variant-numeric: tabular-nums; }
+  .title { display: block; font-weight: 600; }
+  .detail { display: block; color: var(--muted); font-size: 0.95rem; }
+
+  @media (max-width: 520px) {
+    .timeline li { grid-template-columns: 1fr; gap: 0.1rem; }
+  }
+</style>

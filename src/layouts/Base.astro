@@ -1,0 +1,198 @@
+---
+import '../styles/global.css';
+import { site } from '../data/site';
+import { url } from '../url';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const { title, description = `${site.name} — ${site.date} at the ${site.host}, ${site.city}. A free, informal workshop for Music Information Retrieval researchers.` } = Astro.props;
+const pageTitle = title ? `${title} · ${site.name}` : `${site.name} · ${site.host}`;
+
+const nav = [
+  { label: 'Home', href: '' },
+  { label: 'Schedule', href: 'schedule/' },
+  { label: 'Call for Abstracts', href: 'abstracts/' },
+  { label: 'HAMR', href: 'hamr/' },
+  { label: 'Travel', href: 'travel/' },
+  { label: 'About', href: 'about/' },
+  { label: 'Contact', href: 'contact/' },
+];
+
+const strip = (p: string) => p.replace(/\/$/, '');
+const current = strip(Astro.url.pathname);
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={new URL(url('media/campus-poster.jpg'), Astro.site)} />
+    <link rel="icon" href={url('favicon.svg')} type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+
+    <header class="site-header">
+      <div class="container bar">
+        <a class="brand" href={url()}>NEMISIG <span>2027</span></a>
+
+        <button class="menu-toggle" aria-expanded="false" aria-controls="site-nav">
+          <span class="sr-only">Menu</span>
+          <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round" /></svg>
+        </button>
+
+        <nav id="site-nav" aria-label="Main">
+          <ul>
+            {nav.map((item) => (
+              <li>
+                <a href={url(item.href)} aria-current={strip(url(item.href)) === current ? 'page' : undefined}>
+                  {item.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <slot />
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-grid">
+        <div>
+          <p class="footer-title">{site.name}</p>
+          <p>{site.date}<br />{site.host}, {site.city}</p>
+        </div>
+        <div>
+          <p class="footer-title">Get in touch</p>
+          <p><a href={`mailto:${site.email}`}>{site.email}</a><br /><a href={site.mailingList}>Join the mailing list</a></p>
+        </div>
+        <div>
+          <p class="footer-title">NEMISIG</p>
+          <p><a href="https://nemisig.net">nemisig.net</a><br /><a href={url('about/#past-workshops')}>Past workshops</a></p>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      const toggle = document.querySelector('.menu-toggle');
+      const nav = document.getElementById('site-nav');
+      toggle?.addEventListener('click', () => {
+        const open = toggle.getAttribute('aria-expanded') === 'true';
+        toggle.setAttribute('aria-expanded', String(!open));
+        nav?.classList.toggle('open', !open);
+      });
+    </script>
+  </body>
+</html>
+
+<style>
+  .skip {
+    position: absolute;
+    left: -999px;
+    top: 0.5rem;
+    background: var(--ink);
+    color: #fff;
+    padding: 0.5rem 1rem;
+    border-radius: 6px;
+    z-index: 100;
+  }
+  .skip:focus { left: 0.5rem; }
+
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+  }
+
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(6px);
+    border-bottom: 1px solid var(--line);
+  }
+  .bar { display: flex; align-items: center; justify-content: space-between; height: 68px; }
+
+  .brand {
+    font-weight: 700;
+    font-size: 1.2rem;
+    letter-spacing: 0.04em;
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .brand span { color: var(--blue); }
+
+  nav { display: flex; align-items: center; gap: 1.75rem; }
+  nav ul { display: flex; gap: 1.5rem; list-style: none; margin: 0; padding: 0; }
+  nav ul a {
+    color: var(--ink);
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 0.4rem 0;
+    border-bottom: 2px solid transparent;
+  }
+  nav ul a:hover { color: var(--blue); }
+  nav ul a[aria-current='page'] { color: var(--blue); border-bottom-color: var(--blue); }
+
+  .menu-toggle {
+    display: none;
+    background: none;
+    border: 0;
+    color: var(--ink);
+    padding: 0.5rem;
+    cursor: pointer;
+  }
+
+  @media (max-width: 920px) {
+    .menu-toggle { display: block; }
+    nav {
+      display: none;
+      position: absolute;
+      top: 68px;
+      left: 0;
+      right: 0;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 0.75rem;
+      padding: 0.75rem 1.25rem 1.25rem;
+      background: #fff;
+      border-bottom: 1px solid var(--line);
+      box-shadow: 0 8px 16px rgba(0, 0, 0, 0.06);
+    }
+    nav:global(.open) { display: flex; }
+    nav ul { flex-direction: column; gap: 0; }
+    nav ul a { display: block; padding: 0.75rem 0; border-bottom: 1px solid var(--line); }
+    nav ul a[aria-current='page'] { border-bottom-color: var(--line); }
+  }
+
+  .site-footer {
+    background: var(--ink);
+    color: #c9cdd8;
+    padding: 2.5rem 0 3rem;
+    font-size: 0.95rem;
+  }
+  .footer-grid { display: grid; gap: 1.5rem; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
+  .footer-title { color: #fff; font-weight: 600; margin: 0 0 0.35rem; }
+  .site-footer p { margin: 0; }
+  .site-footer a { color: #fff; }
+</style>
