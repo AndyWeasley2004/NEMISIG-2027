@@ -2,3 +2,8 @@ node_modules/
 dist/
 .astro/
 .DS_Store
+
+# local working notes
+CLAUDE.md
+GOOGLE_FORM.md
+PLAN.md
