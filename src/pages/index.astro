@@ -24,6 +24,17 @@ const photos = [
   { file: 'nemijam', alt: 'Musicians playing guitar, keyboard, and drums at NEMIJam' },
 ];
 
+const committee = [
+  { role: 'General Chair', people: 'Zhiyao' },
+  { role: 'NEMIJam Chair', people: 'Baotong, Steve (to be confirmed)' },
+  { role: 'HAMR Chair', people: 'Xingjian, Mingyang' },
+  { role: 'Webmaster', people: 'Mingyang' },
+  { role: 'Principal Photographer', people: 'Xingjian' },
+  { role: 'Registration Chair', people: 'Anastasia, Xingjian' },
+  { role: 'Social Chair', people: 'Ryan' },
+  { role: 'Sponsorship Chair', people: 'Anastasia' },
+];
+
 const { keynote } = site;
 ---
 
@@ -177,6 +188,19 @@ const { keynote } = site;
       )}
     </div>
   </section>
+
+  <section class="container section">
+    <span class="eyebrow">The team</span>
+    <h2>Organizing committee</h2>
+    <dl class="committee">
+      {committee.map((c) => (
+        <div>
+          <dt>{c.role}</dt>
+          <dd>{c.people}</dd>
+        </div>
+      ))}
+    </dl>
+  </section>
 </Base>
 
 <script>
@@ -196,6 +220,9 @@ const { keynote } = site;
 </script>
 
 <style>
+  .committee { display: grid; gap: 1.5rem 2rem; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); margin: 0; }
+  .committee dt { font-size: 0.85rem; color: var(--muted); }
+  .committee dd { margin: 0.15rem 0 0; font-weight: 600; }
   .hero {
     position: relative;
     min-height: min(70vh, 600px);
