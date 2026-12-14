@@ -49,16 +49,6 @@ img, video { max-width: 100%; display: block; }
 .page { padding-top: 3rem; padding-bottom: 4.5rem; }
 .page-intro { color: var(--muted); font-size: 1.15rem; margin: 0 0 1rem; }
 
-.eyebrow {
-  display: inline-block;
-  font-size: 0.8rem;
-  font-weight: 600;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--blue);
-  margin-bottom: 0.5rem;
-}
-
 /* Buttons */
 .btn {
   display: inline-block;
