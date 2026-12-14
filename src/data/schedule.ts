@@ -16,6 +16,8 @@ export const days = [
       { time: '2:45 PM', title: 'Breakout discussions', detail: 'Topics proposed by attendees' },
       { time: '3:45 PM', title: 'Coffee break' },
       { time: '4:00 PM', title: 'Breakout recap & closing remarks' },
+      { time: '4:30 PM', title: 'HAMR pitch', detail: 'Pitch project ideas for the weekend hackathon' },
+      { time: '5:00 PM', title: 'Dinner on your own' },
       { time: 'Evening', title: 'NEMIJam', detail: 'Evening jam session. Time and place to be announced' },
     ],
   },

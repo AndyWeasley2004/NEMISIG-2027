@@ -14,7 +14,7 @@ const pageTitle = title ? `${title} · ${site.name}` : `${site.name} · ${site.h
 const nav = [
   { label: 'Home', href: '' },
   { label: 'Schedule', href: 'schedule/' },
-  { label: 'Call for Abstracts', href: 'abstracts/' },
+  { label: 'Registration', href: 'registration/' },
   { label: 'HAMR', href: 'hamr/' },
   { label: 'Travel', href: 'travel/' },
   { label: 'About', href: 'about/' },
@@ -78,7 +78,7 @@ const current = strip(Astro.url.pathname);
         </div>
         <div>
           <p class="footer-title">Get in touch</p>
-          <p><a href={`mailto:${site.email}`}>{site.email}</a><br /><a href={site.mailingList}>Join the mailing list</a></p>
+          <p><a href={`mailto:${site.email}`}>{site.email}</a><br /><a href={site.mailingList}>Join the NEMISIG mailing list</a></p>
         </div>
         <div>
           <p class="footer-title">NEMISIG</p>

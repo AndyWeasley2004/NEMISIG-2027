@@ -18,7 +18,7 @@ npm run build     # output in dist/
 
 | What | Where |
 |---|---|
-| Date, venue, registration form link, abstract deadlines, keynote speaker, HAMR and Winterfest dates, email | `src/data/site.ts` |
+| Date, venue, registration form link and deadlines, keynote speaker, HAMR and Winterfest dates, email | `src/data/site.ts` |
 | Program / schedule | `src/data/schedule.ts` |
 | Sponsors (logos go in `public/sponsors/`) | `src/data/sponsors.ts` |
 | Participating institutions | `src/data/participants.ts` |
@@ -44,3 +44,20 @@ HEVC, and H.264 (the browser picks the best one).
 
 The photos in the "Past photos" section (`public/media/2017/`) are also from the NEMISIG 2017 website, resized to
 1200 px wide. To change them, edit the `photos` list at the top of `src/pages/index.astro`.
+
+The venue photos and campus map (`public/media/venue/`) come from the University of Rochester: the Morey 321 view
+is taken from the 360° panorama on the room's
+[Event and Classroom Management page](https://www.rochester.edu/college/ecm/ems-support/morey-321.html), the
+atrium photo from the [Rettner Hall site](https://www.rochester.edu/college/rettnerhall/facilities/atrium.html),
+and the map from the [printable River Campus map](https://www.rochester.edu/maps/printable_maps/URmaps_RC.pdf).
+
+The attraction photos on the Travel page (`public/media/explore/`) are from Wikimedia Commons, cropped and resized:
+
+| File | Commons title | Author | License |
+| --- | --- | --- | --- |
+| `eastman-museum.jpg` | George Eastman House Museum by Carol M. Highsmith 2018 | Carol M. Highsmith | Public domain |
+| `strong.jpg` | Strong National Museum of Play | Ruhrfisch | CC BY-SA 4.0 |
+| `rmsc.jpg` | Rochester Museum & Science Center, NY | Kenneth C. Zirkel | CC BY 4.0 |
+| `eastman-theatre.jpg` | Rochester Eastman Theatre - Exterior | Matthew D. Wilson (LtPowers) | CC BY-SA 2.5 |
+| `niagara-falls.jpg` | Ice flows on the Niagara River and Niagara Falls | Gogerr | CC BY-SA 4.0 |
+| `letchworth.jpg` | Letchworth State Park - 20191006 - 02 - Middle Falls | Andre Carrotflower | CC BY-SA 4.0 |

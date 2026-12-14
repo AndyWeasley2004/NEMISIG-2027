@@ -1,0 +1,97 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../data/site';
+import { url } from '../url';
+
+const { registration } = site;
+
+const topics = [
+  'Music signal processing and analysis',
+  'Transcription and source separation',
+  'Music generation and computational creativity',
+  'Symbolic music and music theory',
+  'Music recommendation and retrieval',
+  'Music perception and cognition',
+  'Datasets, evaluation, and reproducibility',
+  'Interaction, performance, and creative applications',
+];
+---
+
+<Base title="Registration">
+  <div class="container narrow page">
+    <h1>Registration</h1>
+    <p class="page-intro">
+      NEMISIG 2027 is free and open to researchers at all career stages. Please register by
+      <strong>{registration.deadline}</strong>.
+    </p>
+    <p>
+      Registration is first come, first served. We encourage you to register as early as you can: knowing how many
+      people are coming makes it much easier for us to arrange rooms and catering.
+    </p>
+    <p class="submit">
+      {site.registrationUrl ? (
+        <a class="btn btn-primary" href={site.registrationUrl} target="_blank" rel="noopener">Open the registration form</a>
+      ) : (
+        <span class="btn" aria-disabled="true">Registration opens soon</span>
+      )}
+    </p>
+
+    <h2>Important dates</h2>
+    <ul class="plain dates">
+      <li><span>Registration deadline</span><strong>{registration.deadline}</strong></li>
+      <li><span>Notification to presenters</span><strong>{registration.notification}</strong></li>
+      <li><span>NEMISIG 2027</span><strong>{site.date}</strong></li>
+      <li><span>HAMR</span><strong>{site.hamr.dates}</strong></li>
+    </ul>
+
+    <h2>Presenting</h2>
+    <p>
+      The same form is used to sign up for a presentation. You can offer a lab overview talk, a poster, or both.
+    </p>
+    <ul>
+      <li>
+        <strong>Lab overview talks:</strong> we encourage a representative from each institution to give a short
+        overview of the work being done in their lab.
+      </li>
+      <li>
+        <strong>Posters:</strong> discussion of any work related to music information retrieval is welcome, whether
+        it is published, under review, or still in progress. Please enter the poster title, authors, affiliations,
+        and a short abstract in the form.
+      </li>
+    </ul>
+    <p>
+      Students are especially encouraged to present. NEMISIG has no proceedings, so presenting here does not affect
+      publishing the work elsewhere.
+    </p>
+    <p class="note">
+      Already registered, or not ready to submit a poster yet? You can add one later: open the same form again and
+      choose the option for adding to an existing registration.
+    </p>
+
+    <h2>Topics</h2>
+    <p>Topics include, but are not limited to:</p>
+    <ul class="topics">
+      {topics.map((t) => <li>{t}</li>)}
+    </ul>
+
+    <p>Questions? Please <a href={url('contact/')}>contact us</a>.</p>
+  </div>
+</Base>
+
+<style>
+  .topics { columns: 2; column-gap: 2rem; padding-left: 1.2rem; }
+  .topics li { break-inside: avoid; margin-bottom: 0.3rem; }
+  .dates li {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.7rem 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .dates strong { font-weight: 600; text-align: right; }
+  .submit { margin: 1.25rem 0; }
+
+  @media (max-width: 600px) {
+    .topics { columns: 1; }
+  }
+</style>

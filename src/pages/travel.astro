@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import { site } from '../data/site';
+import { url } from '../url';
 
 const hotels = [
   { name: 'Hilton Garden Inn Rochester/University & Medical Center', address: '30 Celebration Drive, Rochester, NY 14620', note: 'Closest to campus, in College Town' },
@@ -9,12 +10,17 @@ const hotels = [
   { name: 'Hyatt Regency Rochester', address: '125 East Main Street, Rochester, NY 14604', note: 'Downtown, close to restaurants' },
 ];
 
+// Photos are in public/media/explore; credits are in the README.
 const explore = [
-  { name: 'George Eastman Museum', href: 'https://www.eastman.org' },
-  { name: 'The Strong National Museum of Play', href: 'https://www.museumofplay.org' },
-  { name: 'Rochester Museum & Science Center', href: 'https://rmsc.org' },
-  { name: 'Eastman School of Music concerts', href: 'https://www.esm.rochester.edu/concerts/' },
+  { name: 'George Eastman Museum', href: 'https://www.eastman.org', file: 'eastman-museum', alt: 'The George Eastman Museum mansion', note: 'Photography and film museum' },
+  { name: 'The Strong National Museum of Play', href: 'https://www.museumofplay.org', file: 'strong', alt: 'Entrance of The Strong National Museum of Play in winter', note: 'Toys, games, and video game history' },
+  { name: 'Rochester Museum & Science Center', href: 'https://rmsc.org', file: 'rmsc', alt: 'The Rochester Museum & Science Center building', note: 'Science exhibits and a planetarium' },
+  { name: 'Eastman School of Music concerts', href: 'https://www.esm.rochester.edu/concerts/', file: 'eastman-theatre', alt: 'The Eastman Theatre in downtown Rochester', note: 'Concerts most evenings, downtown' },
+  { name: 'Niagara Falls', href: 'https://www.niagarafallsstatepark.com', file: 'niagara-falls', alt: 'The Horseshoe Falls at Niagara in winter', note: 'About 90 minutes by car' },
+  { name: 'Letchworth State Park', href: 'https://parks.ny.gov/parks/letchworth', file: 'letchworth', alt: 'Middle Falls in the Letchworth State Park gorge', note: 'About an hour by car' },
 ];
+
+const mapQuery = encodeURIComponent('Morey Hall, University of Rochester, Rochester, NY');
 ---
 
 <Base title="Travel">
@@ -38,9 +44,26 @@ const explore = [
 
     <h2>Getting to campus</h2>
     <p>
-      The workshop venue is on the River Campus{site.venue ? <> in <strong>{site.venue}</strong></> : <>; the exact building will be announced soon</>}.
-      The <a href="https://www.rochester.edu/maps/">campus map</a> will help you find your way around.
+      The workshop venue is on the River Campus{site.venue ? <>, in <strong>{site.venue}</strong></> : <>; the exact building will be announced soon</>}.
+      Morey Hall and Rettner Hall stand side by side, just west of Rush Rhees Library.
     </p>
+    <div class="maps">
+      <figure>
+        <a href="https://www.rochester.edu/maps/printable_maps/URmaps_RC.pdf">
+          <img src={url('media/venue/campus-map.jpg')} alt="Map of the center of the River Campus, showing Morey and Rettner halls beside Rush Rhees Library" width="1080" height="720" loading="lazy" />
+        </a>
+        <figcaption>
+          Campus map: <a href="https://www.rochester.edu/maps/printable_maps/URmaps_RC.pdf">full printable map</a>
+          · <a href="https://www.rochester.edu/maps/">interactive map</a>
+        </figcaption>
+      </figure>
+      <figure>
+        <iframe title="Google map of Morey Hall, University of Rochester" src={`https://www.google.com/maps?q=${mapQuery}&z=15&output=embed`} loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        <figcaption>
+          <a href={`https://www.google.com/maps/search/?api=1&query=${mapQuery}`}>Open in Google Maps</a>
+        </figcaption>
+      </figure>
+    </div>
     <ul>
       <li><strong>Parking:</strong> visitor parking is available on campus. Please see <a href="https://www.rochester.edu/parking/">University Parking</a> for current visitor options.</li>
       <li><strong>Shuttle:</strong> the University operates shuttles between College Town and the River Campus; see <a href="https://www.rochester.edu/parking/">University Parking &amp; Transportation</a> for routes.</li>
@@ -61,8 +84,16 @@ const explore = [
 
     <h2>Exploring Rochester</h2>
     <p>If you have some extra time, here are a few places worth a visit:</p>
-    <ul>
-      {explore.map((e) => <li><a href={e.href}>{e.name}</a></li>)}
+    <ul class="plain explore">
+      {explore.map((e) => (
+        <li>
+          <a href={e.href}>
+            <img src={url(`media/explore/${e.file}.jpg`)} alt={e.alt} width="720" height="480" loading="lazy" />
+            <span>{e.name}</span>
+          </a>
+          <small>{e.note}</small>
+        </li>
+      ))}
     </ul>
   </div>
 </Base>
@@ -70,4 +101,22 @@ const explore = [
 <style>
   .hotels h3 { font-size: 1.02rem; }
   .hotel-note { font-size: 0.92rem; }
+
+  .maps { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); margin: 1.25rem 0; }
+  .maps figure { margin: 0; }
+  .maps img, .maps iframe {
+    display: block;
+    width: 100%;
+    aspect-ratio: 3 / 2;
+    height: auto;
+    object-fit: cover;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+  }
+  .maps figcaption { font-size: 0.9rem; color: var(--muted); margin-top: 0.4rem; }
+
+  .explore { display: grid; gap: 1.25rem 1rem; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); margin-top: 1rem; }
+  .explore img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; border-radius: var(--radius); margin-bottom: 0.5rem; }
+  .explore a { font-weight: 600; }
+  .explore small { display: block; color: var(--muted); font-size: 0.9rem; }
 </style>
