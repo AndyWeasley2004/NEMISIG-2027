@@ -10,7 +10,7 @@ Requires Node.js 20.3 or newer.
 
 ```sh
 npm install
-npm run dev       # http://localhost:4321/nemisig2027/
+npm run dev       # http://localhost:4321/NEMISIG-2027/
 npm run build     # output in dist/
 ```
 
