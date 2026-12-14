@@ -25,14 +25,14 @@ const photos = [
 ];
 
 const committee = [
-  { role: 'General Chair', people: 'Zhiyao Duan' },
-  { role: 'NEMIJam Chair', people: 'Baotong Tian' },
-  { role: 'HAMR Chair', people: 'Xingjian Du, Mingyang Yao' },
-  { role: 'Webmaster', people: 'Mingyang Yao' },
-  { role: 'Principal Photographer', people: 'Xingjian Du' },
-  { role: 'Registration Chair', people: 'Anastasia Kuznetsova, Xingjian Du' },
-  { role: 'Social Chair', people: 'Ryan Bowering' },
-  { role: 'Sponsorship Chair', people: 'Anastasia Kuznetsova' },
+  { role: 'General Chair', people: ['Zhiyao Duan'] },
+  { role: 'NEMIJam Chair', people: ['Baotong Tian'] },
+  { role: 'HAMR Chair', people: ['Xingjian Du', 'Mingyang Yao'] },
+  { role: 'Webmaster', people: ['Mingyang Yao'] },
+  { role: 'Principal Photographer', people: ['Xingjian Du'] },
+  { role: 'Registration Chair', people: ['Anastasia Kuznetsova', 'Xingjian Du'] },
+  { role: 'Social Chair', people: ['Ryan Bowering'] },
+  { role: 'Sponsorship Chair', people: ['Anastasia Kuznetsova'] },
 ];
 
 // Rooms for the workshop (public/media/venue).
@@ -101,7 +101,7 @@ const { keynote } = site;
         <dt>Date</dt>
         <dd>{site.date}</dd>
         <dt>Venue</dt>
-        <dd>{site.venue || <span class="tba">Building to be announced</span>}<br />{site.host}, River Campus</dd>
+        <dd>Morey 321<br />Rettner Hall Atrium<br /><a href={url('travel/#getting-to-campus')}>Maps and directions</a></dd>
         <dt>HAMR</dt>
         <dd>{site.hamr.dates || <span class="tba">Dates to be announced</span>}<br /><a href={url('hamr/')}>About the hackathon</a></dd>
         <dt>{site.winterfest.name}</dt>
@@ -224,7 +224,7 @@ const { keynote } = site;
         {committee.map((c) => (
           <div>
             <dt>{c.role}</dt>
-            <dd>{c.people}</dd>
+            {c.people.map((name) => <dd>{name}</dd>)}
           </div>
         ))}
       </dl>

@@ -10,7 +10,7 @@ import { site } from '../data/site';
       Questions about the workshop, presenting, HAMR, travel, or sponsorship are always welcome.
     </p>
 
-    <div class="grid">
+    <div class="grid contact">
       <div class="card">
         <h3>Email us</h3>
         <p><a href={`mailto:${site.email}`}>{site.email}</a></p>
@@ -30,3 +30,12 @@ import { site } from '../data/site';
     </p>
   </div>
 </Base>
+
+<style>
+  .contact { grid-template-columns: 1fr; }
+  .contact a { overflow-wrap: anywhere; }
+
+  @media (max-width: 480px) {
+    .contact a { font-size: 0.9rem; }
+  }
+</style>
