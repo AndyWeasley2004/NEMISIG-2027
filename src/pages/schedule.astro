@@ -10,7 +10,7 @@ import { url } from '../url';
     <h1>Program</h1>
     <p class="page-intro">{site.date} · {site.host}</p>
     <p class="note">
-      This schedule is tentative. Speaker and room details will be added closer to the workshop.
+      This schedule is tentative. Speaker details will be added closer to the workshop.
     </p>
 
     {days.map((day) => (
@@ -22,7 +22,7 @@ import { url } from '../url';
             <li>
               <span class="time">{item.time}</span>
               <div>
-                <span class="title">{item.title}</span>
+                <span class="title">{item.title}{item.location && <span class="room"> · {item.location}</span>}</span>
                 {item.detail && <span class="detail">{item.detail}</span>}
               </div>
             </li>
@@ -61,13 +61,13 @@ import { url } from '../url';
     display: grid;
     grid-template-columns: 6.5rem 1fr;
     gap: 1rem;
-    padding: 0.4rem 0 0.4rem 1.5rem;
+    padding: 0.2rem 0 0.2rem 1.5rem;
   }
   .timeline li::before {
     content: '';
     position: absolute;
     left: -7px;
-    top: 0.8rem;
+    top: 0.6rem;
     width: 12px;
     height: 12px;
     border-radius: 50%;
@@ -76,6 +76,7 @@ import { url } from '../url';
   }
   .time { font-weight: 600; color: var(--blue); font-variant-numeric: tabular-nums; }
   .title { display: block; font-weight: 600; }
+  .room { font-weight: 400; color: var(--muted); }
   .detail { display: block; color: var(--muted); font-size: 0.95rem; }
 
   @media (max-width: 520px) {

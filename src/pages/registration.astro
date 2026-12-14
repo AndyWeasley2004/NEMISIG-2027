@@ -28,12 +28,20 @@ const topics = [
       Registration is first come, first served. We encourage you to register as early as you can: knowing how many
       people are coming makes it much easier for us to arrange rooms and catering.
     </p>
+    <p>
+      Use the same form to register for the workshop, offer a lab overview talk or a poster, suggest a breakout
+      topic, and sign up for NEMIJam and HAMR. You are welcome to attend without presenting.
+    </p>
     <p class="submit">
       {site.registrationUrl ? (
         <a class="btn btn-primary" href={site.registrationUrl} target="_blank" rel="noopener">Open the registration form</a>
       ) : (
         <span class="btn" aria-disabled="true">Registration opens soon</span>
       )}
+    </p>
+    <p class="note">
+      Already registered? You can add a poster or sign up for NEMIJam later: open the same form again and choose
+      the option for adding to an existing registration.
     </p>
 
     <h2>Important dates</h2>
@@ -44,32 +52,26 @@ const topics = [
       <li><span>HAMR</span><strong>{site.hamr.dates}</strong></li>
     </ul>
 
-    <h2>Presenting</h2>
-    <p>
-      The same form is used to sign up for a presentation. You can offer a lab overview talk, a poster, or both.
-    </p>
+    <h2>Presenting at NEMISIG</h2>
+    <p>We welcome lab overview talks and posters. You can sign up for either or both through the registration form.</p>
     <ul>
       <li>
         <strong>Lab overview talks:</strong> we encourage a representative from each institution to give a short
-        overview of the work being done in their lab.
+        overview of their lab's research.
       </li>
       <li>
-        <strong>Posters:</strong> discussion of any work related to music information retrieval is welcome, whether
-        it is published, under review, or still in progress. Please enter the poster title, authors, affiliations,
-        and a short abstract in the form.
+        <strong>Posters:</strong> we welcome work related to music information retrieval, whether published, under
+        review, or still in progress. Please include the title, authors, affiliations, and a short abstract in the
+        form.
       </li>
     </ul>
     <p>
-      Students are especially encouraged to present. NEMISIG has no proceedings, so presenting here does not affect
-      publishing the work elsewhere.
-    </p>
-    <p class="note">
-      Already registered, or not ready to submit a poster yet? You can add one later: open the same form again and
-      choose the option for adding to an existing registration.
+      Students are especially encouraged to present. NEMISIG does not publish proceedings, so you can still publish
+      your work elsewhere.
     </p>
 
-    <h2>Topics</h2>
-    <p>Topics include, but are not limited to:</p>
+    <h2>Topics of interest</h2>
+    <p>We welcome work across music information retrieval, including the following topics:</p>
     <ul class="topics">
       {topics.map((t) => <li>{t}</li>)}
     </ul>

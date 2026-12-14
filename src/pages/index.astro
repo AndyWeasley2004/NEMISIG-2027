@@ -11,7 +11,7 @@ const highlights = [
   { title: 'Poster session', text: 'Present finished work or work in progress and get early feedback.', href: 'registration/' },
   { title: 'Breakout discussions', text: 'Small-group discussions on topics proposed by attendees.' },
   { title: 'NEMIJam', text: 'Our evening jam session. Bring an instrument, or just come and listen.' },
-  { title: 'HAMR', text: 'A hackathon for audio and music research, held alongside the workshop.', href: 'hamr/' },
+  { title: 'HAMR', text: 'A hackathon for audio and music research on February 6–7, following NEMISIG.', href: 'hamr/' },
 ];
 
 // Photos from NEMISIG 2017, the last time the workshop was held at Rochester (public/media/2017).
@@ -26,7 +26,7 @@ const photos = [
 
 const committee = [
   { role: 'General Chair', people: 'Zhiyao Duan' },
-  { role: 'NEMIJam Chair', people: 'Baotong Tian, Steve Roessner (to be confirmed)' },
+  { role: 'NEMIJam Chair', people: 'Baotong Tian' },
   { role: 'HAMR Chair', people: 'Xingjian Du, Mingyang Yao' },
   { role: 'Webmaster', people: 'Mingyang Yao' },
   { role: 'Principal Photographer', people: 'Xingjian Du' },
@@ -38,17 +38,15 @@ const committee = [
 // Rooms for the workshop (public/media/venue).
 const venues = [
   {
-    name: 'Morey Hall 321',
+    name: 'Morey 321',
     file: 'morey-321',
     alt: 'Rows of seats in the Morey 321 lecture room',
-    text: 'A lecture room with 125 seats, a projector, and a sound system.',
     href: 'https://www.rochester.edu/college/ecm/ems-support/morey-321.html',
   },
   {
     name: 'Rettner Hall Atrium',
     file: 'rettner-atrium',
     alt: 'People gathered in the three-story Rettner Hall Atrium beside its staircase',
-    text: 'A bright, three-story open space next door to Morey Hall, well suited to poster sessions and receptions.',
     href: 'https://www.rochester.edu/college/rettnerhall/facilities/atrium.html',
   },
 ];
@@ -114,50 +112,49 @@ const { keynote } = site;
 
   <section class="band">
     <div class="container">
-      <h2>Keynote speaker</h2>
-      <div class="card keynote">
-        {keynote.photo ? (
-          <img class="avatar" src={url(keynote.photo)} alt={keynote.name} width="120" height="120" />
-        ) : (
-          <div class="avatar avatar-empty" aria-hidden="true">
-            <svg viewBox="0 0 24 24" width="48" height="48"><circle cx="12" cy="8" r="4" fill="currentColor" /><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8" fill="currentColor" /></svg>
+      <h2>What to expect</h2>
+      <div class="grid highlights">
+        {highlights.map((h) => (
+          <div class="card">
+            <h3>{h.href ? <a href={url(h.href)}>{h.title}</a> : h.title}</h3>
+            <p>{h.text}</p>
           </div>
-        )}
-        <div>
-          <h3>{keynote.name ? (keynote.url ? <a href={keynote.url}>{keynote.name}</a> : keynote.name) : 'To be announced'}</h3>
-          <p>{keynote.affiliation || <span class="tba">Affiliation to be announced</span>}</p>
-          <p class="talk">{keynote.title ? `“${keynote.title}”` : <span class="tba">Talk title and abstract coming soon</span>}</p>
-        </div>
+        ))}
       </div>
+      <p class="more"><a class="btn btn-secondary" href={url('schedule/')}>See the full schedule</a></p>
     </div>
   </section>
 
   <section class="container section">
-    <h2>What to expect</h2>
-    <div class="grid highlights">
-      {highlights.map((h) => (
-        <div class="card">
-          <h3>{h.href ? <a href={url(h.href)}>{h.title}</a> : h.title}</h3>
-          <p>{h.text}</p>
+    <h2>Keynote speaker</h2>
+    <div class="card keynote">
+      {keynote.photo ? (
+        <img class="avatar" src={url(keynote.photo)} alt={keynote.name} width="120" height="120" />
+      ) : (
+        <div class="avatar avatar-empty" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="48" height="48"><circle cx="12" cy="8" r="4" fill="currentColor" /><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8" fill="currentColor" /></svg>
         </div>
-      ))}
+      )}
+      <div>
+        <h3>{keynote.name ? (keynote.url ? <a href={keynote.url}>{keynote.name}</a> : keynote.name) : 'To be announced'}</h3>
+        <p>{keynote.affiliation || <span class="tba">Affiliation to be announced</span>}</p>
+        <p class="talk">{keynote.title ? `“${keynote.title}”` : <span class="tba">Talk title and abstract coming soon</span>}</p>
+      </div>
     </div>
-    <p class="more"><a class="btn btn-secondary" href={url('schedule/')}>See the full schedule</a></p>
   </section>
 
   <section class="band">
     <div class="container">
       <h2>Venue</h2>
       <p class="section-intro">
-        The workshop takes place in two neighboring buildings on the River Campus. See the
-        <a href={url('travel/')}>Travel</a> page for maps and directions.
+        Talks are in Morey 321. The poster session and social time are next door in the Rettner Hall Atrium. See
+        the <a href={url('travel/')}>Travel</a> page for maps and directions.
       </p>
       <div class="venues">
         {venues.map((v) => (
           <div class="card venue">
             <img src={url(`media/venue/${v.file}.jpg`)} alt={v.alt} loading="lazy" />
             <h3><a href={v.href}>{v.name}</a></h3>
-            <p>{v.text}</p>
           </div>
         ))}
       </div>
@@ -255,8 +252,7 @@ const { keynote } = site;
   .venues { display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); }
   .venue { padding: 0; overflow: hidden; }
   .venue img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
-  .venue h3 { margin: 1rem 1.25rem 0; }
-  .venue p { margin: 0.25rem 1.25rem 1.25rem; }
+  .venue h3 { margin: 1rem 1.25rem; }
   .committee { display: grid; gap: 1.5rem 2rem; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); margin: 0; }
   .committee dt { font-size: 0.85rem; color: var(--muted); }
   .committee dd { margin: 0.15rem 0 0; font-weight: 600; }
