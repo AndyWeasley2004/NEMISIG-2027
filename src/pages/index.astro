@@ -26,12 +26,12 @@ const photos = [
 const committee = [
   { role: 'General Chair', people: ['Zhiyao Duan'] },
   { role: 'NEMIJam Chair', people: ['Baotong Tian'] },
-  { role: 'HAMR Chair', people: ['Xingjian Du', 'Mingyang Yao'] },
+  { role: 'HAMR Co-Chairs', people: ['Xingjian Du', 'Mingyang Yao'] },
   { role: 'Webmaster', people: ['Mingyang Yao'] },
   { role: 'Principal Photographer', people: ['Xingjian Du'] },
   { role: 'Registration Chair', people: ['Huiran Yu'] },
   { role: 'Social Chair', people: ['Ryan Bowering'] },
-  { role: 'Sponsorship Chair', people: ['Anastasia Kuznetsova', 'Frank Cwitkowitz'] },
+  { role: 'Sponsorship Co-Chairs', people: ['Anastasia Kuznetsova', 'Frank Cwitkowitz'] },
 ];
 
 // Rooms for the workshop (public/media/venue).
@@ -230,7 +230,7 @@ const { keynote } = site;
   .committee dd { margin: 0.15rem 0 0; font-weight: 600; }
   .hero {
     position: relative;
-    min-height: min(70vh, 600px);
+    min-height: max(min(70vh, 600px), min(50vw, 80vh));
     display: flex;
     align-items: flex-end;
     color: #fff;
@@ -247,9 +247,12 @@ const { keynote } = site;
   .hero-shade {
     position: absolute;
     inset: 0;
-    background: linear-gradient(180deg, rgba(5, 12, 45, 0.2) 0%, rgba(5, 12, 45, 0.5) 55%, rgba(5, 12, 45, 0.85) 100%);
+    background:
+      radial-gradient(ellipse 85% 65% at 20% 78%, rgba(5, 12, 45, 0.48), transparent),
+      linear-gradient(180deg, rgba(5, 12, 45, 0.08), rgba(5, 12, 45, 0.32));
   }
   .hero-content { position: relative; width: 100%; padding-top: 6rem; padding-bottom: 4rem; }
+  .hero-kicker, .hero h1, .hero-meta { text-shadow: 0 1px 5px rgba(5, 12, 45, 0.7); }
   .hero-kicker {
     font-size: 0.85rem;
     font-weight: 600;
