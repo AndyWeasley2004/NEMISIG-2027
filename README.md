@@ -20,7 +20,6 @@ npm run build     # output in dist/
 |---|---|
 | Date, venue, registration form link and deadlines, keynote speaker, HAMR and Winterfest dates, email | `src/data/site.ts` |
 | Program / schedule | `src/data/schedule.ts` |
-| Sponsors (logos go in `public/sponsors/`) | `src/data/sponsors.ts` |
 | Participating institutions | `src/data/participants.ts` |
 | Page text | `src/pages/*.astro` |
 | Colors and fonts | `src/styles/global.css` |

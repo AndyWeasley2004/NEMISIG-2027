@@ -30,7 +30,7 @@ export const site = {
   },
   hamr: {
     dates: 'Saturday–Sunday, February 6–7, 2027',
-    location: '',
+    location: 'Morey 321',
   },
   // University of Rochester's annual campus celebration, held the same weekend (social event).
   winterfest: {

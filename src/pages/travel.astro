@@ -1,6 +1,5 @@
 ---
 import Base from '../layouts/Base.astro';
-import { site } from '../data/site';
 import { url } from '../url';
 
 const hotels = [
@@ -44,7 +43,8 @@ const mapQuery = encodeURIComponent('Morey Hall, University of Rochester, Roches
 
     <h2 id="getting-to-campus">Getting to campus</h2>
     <p>
-      The workshop venue is on the River Campus{site.venue ? <>, in <strong>{site.venue}</strong></> : <>; the exact building will be announced soon</>}.
+      Most Friday events and the weekend HAMR hackathon take place in <strong>Morey 321</strong>
+      on the River Campus. Lunch and the poster session are next door in the <strong>Rettner Hall Atrium</strong>.
       Morey Hall and Rettner Hall stand side by side, just west of Rush Rhees Library.
     </p>
     <div class="maps">

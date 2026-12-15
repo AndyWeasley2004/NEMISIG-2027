@@ -1,7 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
 import { site } from '../data/site';
-import { sponsors } from '../data/sponsors';
 import { participants } from '../data/participants';
 import { url } from '../url';
 
@@ -30,9 +29,9 @@ const committee = [
   { role: 'HAMR Chair', people: ['Xingjian Du', 'Mingyang Yao'] },
   { role: 'Webmaster', people: ['Mingyang Yao'] },
   { role: 'Principal Photographer', people: ['Xingjian Du'] },
-  { role: 'Registration Chair', people: ['Anastasia Kuznetsova', 'Xingjian Du'] },
+  { role: 'Registration Chair', people: ['Huiran Yu'] },
   { role: 'Social Chair', people: ['Ryan Bowering'] },
-  { role: 'Sponsorship Chair', people: ['Anastasia Kuznetsova'] },
+  { role: 'Sponsorship Chair', people: ['Anastasia Kuznetsova', 'Frank Cwitkowitz'] },
 ];
 
 // Rooms for the workshop (public/media/venue).
@@ -127,27 +126,26 @@ const { keynote } = site;
 
   <section class="container section">
     <h2>Keynote speaker</h2>
-    <div class="card keynote">
-      {keynote.photo ? (
-        <img class="avatar" src={url(keynote.photo)} alt={keynote.name} width="120" height="120" />
-      ) : (
-        <div class="avatar avatar-empty" aria-hidden="true">
-          <svg viewBox="0 0 24 24" width="48" height="48"><circle cx="12" cy="8" r="4" fill="currentColor" /><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8" fill="currentColor" /></svg>
+    {keynote.name ? (
+      <div class="card keynote">
+        {keynote.photo && <img class="avatar" src={url(keynote.photo)} alt={keynote.name} width="120" height="120" />}
+        <div>
+          <h3>{keynote.url ? <a href={keynote.url}>{keynote.name}</a> : keynote.name}</h3>
+          {keynote.affiliation && <p>{keynote.affiliation}</p>}
+          {keynote.title && <p class="talk">“{keynote.title}”</p>}
         </div>
-      )}
-      <div>
-        <h3>{keynote.name ? (keynote.url ? <a href={keynote.url}>{keynote.name}</a> : keynote.name) : 'To be announced'}</h3>
-        <p>{keynote.affiliation || <span class="tba">Affiliation to be announced</span>}</p>
-        <p class="talk">{keynote.title ? `“${keynote.title}”` : <span class="tba">Talk title and abstract coming soon</span>}</p>
       </div>
-    </div>
+    ) : (
+      <p class="section-intro">We’ll announce the keynote speaker and talk title here.</p>
+    )}
   </section>
 
   <section class="band">
     <div class="container">
       <h2>Venue</h2>
       <p class="section-intro">
-        Talks are in Morey 321. The poster session and social time are next door in the Rettner Hall Atrium. See
+        Most Friday events and the weekend HAMR hackathon take place in Morey 321. Lunch and the poster session
+        are next door in the Rettner Hall Atrium. See
         the <a href={url('travel/')}>Travel</a> page for maps and directions.
       </p>
       <div class="venues">
@@ -177,48 +175,22 @@ const { keynote } = site;
   <section class="band">
     <div class="container">
       <h2>Participants</h2>
-      <p class="section-intro">NEMISIG brings together universities, research labs, and companies from across the Northeast.</p>
-      {participants.length > 0 ? (
+      <p class="section-intro">
+        Everyone interested in music information retrieval is welcome. Bring a poster, introduce your lab,
+        or join the discussions. See the <a href={url('registration/')}>registration page</a> for details.
+      </p>
+      {participants.length > 0 && (
         <ul class="plain tiles">
           {participants.map((p) => (
             <li class="tile">{p.url ? <a href={p.url}>{p.name}</a> : p.name}</li>
           ))}
         </ul>
-      ) : (
-        <>
-          <ul class="plain tiles" aria-hidden="true">
-            {Array.from({ length: 10 }, () => <li class="tile placeholder">Institution</li>)}
-          </ul>
-          <p class="tba">The list of participating institutions will be posted as registrations come in.</p>
-        </>
       )}
     </div>
   </section>
 
   <section class="container section">
-    <h2>Sponsors</h2>
-    <p class="section-intro">
-      NEMISIG 2027 is hosted by the <a href={site.hostLab.url}>{site.hostLab.name}</a> at the {site.host}.
-      We are grateful to our sponsors for helping keep the workshop free for everyone.
-    </p>
-    {sponsors.length > 0 ? (
-      <ul class="plain sponsors">
-        {sponsors.map((s) => (
-          <li><a href={s.url}><img src={url(s.logo)} alt={s.name} /></a></li>
-        ))}
-      </ul>
-    ) : (
-      <>
-        <ul class="plain sponsors" aria-hidden="true">
-          {Array.from({ length: 4 }, () => <li class="logo-slot placeholder">Sponsor logo</li>)}
-        </ul>
-        <p class="tba">Sponsors will be announced soon. If your organization would like to support NEMISIG 2027, please <a href={url('contact/')}>get in touch</a>.</p>
-      </>
-    )}
-  </section>
-
-  <section class="band">
-    <div class="container">
+    <div>
       <h2>Organizing committee</h2>
       <dl class="committee">
         {committee.map((c) => (
@@ -343,7 +315,6 @@ const { keynote } = site;
   .keynote h3 { margin: 0 0 0.25rem; font-size: 1.25rem; }
   .talk { font-style: italic; }
   .avatar { width: 120px; height: 120px; border-radius: 50%; object-fit: cover; flex-shrink: 0; }
-  .avatar-empty { display: grid; place-items: center; background: var(--bg-soft); color: #c3c8d4; border: 1px solid var(--line); }
 
   .tiles { display: grid; gap: 0.75rem; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); margin: 1.25rem 0 1rem; }
   .tile {
@@ -354,12 +325,6 @@ const { keynote } = site;
     font-weight: 500;
     text-align: center;
   }
-
-  .sponsors { display: flex; flex-wrap: wrap; gap: 1.25rem; align-items: center; margin: 1.25rem 0 1rem; }
-  .sponsors img { height: 56px; width: auto; }
-  .logo-slot { width: 180px; height: 80px; display: grid; place-items: center; border-radius: var(--radius); }
-
-  .placeholder { border: 1.5px dashed #c9cedb; color: #9aa1b2; background: transparent; font-weight: 500; font-size: 0.9rem; }
 
   @media (max-width: 900px) {
     .intro { grid-template-columns: 1fr; gap: 2rem; }
