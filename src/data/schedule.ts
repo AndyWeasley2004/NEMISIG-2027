@@ -18,7 +18,7 @@ export const days = [
       { time: '4:00 PM', title: 'Breakout recap & closing remarks', location: 'Morey 321' },
       { time: '4:30 PM', title: 'HAMR pitch', detail: 'Pitch project ideas for the weekend hackathon', location: 'Morey 321' },
       { time: '5:00 PM', title: 'Dinner on your own' },
-      { time: 'Evening', title: 'NEMIJam', detail: 'Evening jam session. Time and place to be announced' },
+      { time: 'Evening', title: 'NEMIJam', location: 'Location TBD', detail: 'Evening jam session. Start time to be announced.' },
     ],
   },
 ];
