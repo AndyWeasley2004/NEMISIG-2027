@@ -10,7 +10,7 @@ export const site = {
   host: 'University of Rochester',
   city: 'Rochester, NY',
   venue: 'Morey 321 and the Rettner Hall Atrium',
-  registrationUrl: '', // Google Form share link, e.g. 'https://forms.gle/...'
+  registrationUrl: 'https://forms.gle/isNGYLLJTFUaTKGG6',
   registration: {
     deadline: 'Monday, January 11, 2027',
     notification: 'Tuesday, January 12, 2027', // presenters hear back
